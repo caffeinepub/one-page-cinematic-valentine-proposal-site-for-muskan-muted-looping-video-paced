@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 15,
+  "summary": "Shift from a sequential multi-page Valentine proposal flow with cinematic background video to a sequential multi-page flow without the background video, focusing instead on cool animated transitions between screens and a romantic ending interaction with hearts and music.",
+  "architectural_notes": [
+    "Drive section text reveals via a small animation timeline (e.g., CSS keyframes/JS) to support line-by-line pacing and pauses.",
+    "After button click, trigger a state change that plays heart particles and scrolls/transitions to the final hidden section with a warmer overlay.",
+    "If switching to separate pages/screens, implement routing or a state-driven screen manager so the experience progresses one-after-another with smooth transitions.",
+    "Audio should start only after an explicit user gesture (ending click) due to browser autoplay restrictions; include fallback behavior if playback is blocked.",
+    "Remove the background video layer and use a lightweight non-video background (e.g., gradient/static image) with an overlay, ensuring readability across all screens.",
+    "Implement screen-to-screen transition animations (e.g., fade/slide/blur) via a state-driven screen manager or router transitions to make page changes feel cinematic."
+  ],
+  "known_issues": [],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-experience-with-a-coherent-romantic-intimate-warm-minimal-visual-theme-that-feels-like-a-quiet-late-night-confession-gentle-sincere-emotionally-deep-not-dramatic-or-cheesy-apply-the-theme-consistently-across-spacing-colors-typography-overlays-and-animations",
+      "title": "Create a single-page experience with a coherent romantic, intimate, warm, minimal visual theme that feels like a quiet late-night confession (gentle, sincere, emotionally deep, not dramatic or cheesy). Apply the theme consistently across spacing, colors, typography, overlays, and animations.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-full-screen-background-video-that-autoplays-is-muted-loops-smoothly-and-covers-the-viewport-cinematic-visuals-such-as-sunset-rain-sky-city-lights-soft-abstract-romance-add-a-dark-transparent-overlay-over-the-video-to-ensure-text-clarity-on-all-sections",
+      "title": "Implement a full-screen background video that autoplays, is muted, loops smoothly, and covers the viewport (cinematic visuals such as sunset/rain/sky/city lights/soft abstract romance). Add a dark transparent overlay over the video to ensure text clarity on all sections.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-elegant-modern-typography-and-line-by-line-text-reveal-animations-fade-typewriter-like-with-soft-pauses-between-lines-implement-smooth-scrolling-behavior-between-sections-to-match-slow-pacing",
+      "title": "Add elegant modern typography and line-by-line text reveal animations (fade/typewriter-like) with soft pauses between lines. Implement smooth scrolling behavior between sections to match slow pacing.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-page-structure-with-6-sections-and-render-the-exact-provided-copy-for-each-section-including-punctuation-and-emojis-section-1-4-show-the-confession-lines-with-paced-reveals-section-3-includes-a-subtle-slow-zoom-effect-on-the-background-video-while-its-text-is-active",
+      "title": "Build the page structure with 6 sections and render the exact provided copy for each section (including punctuation and emojis). Section 1–4 show the confession lines with paced reveals; Section 3 includes a subtle slow zoom effect on the background video while its text is active.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-section-5-the-question-with-large-softly-glowing-centered-text-muskan-will-you-be-my-valentine-add-two-rounded-buttons-labeled-yes-and-always-on-clicking-either-button-trigger-a-gentle-floating-heart-animation-and-smoothly-transition-to-section-6-the-secret-final-page",
+      "title": "Implement Section 5 (The Question) with large, softly glowing centered text: “Muskan, will you be my Valentine?” 💖. Add two rounded buttons labeled “Yes 💗” and “Always 💍”. On clicking either button, trigger a gentle floating heart animation and smoothly transition to Section 6 (the secret final page).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-section-6-as-a-secret-final-full-screen-state-revealed-only-after-a-section-5-button-click-apply-a-warmer-overlay-and-reveal-the-text-slowly-with-pauses-exactly-as-specified-include-the-final-signature-lines-at-the-bottom-in-small-subtle-text",
+      "title": "Implement Section 6 as a secret final full-screen state revealed only after a Section 5 button click. Apply a warmer overlay and reveal the text slowly with pauses exactly as specified. Include the final signature lines at the bottom in small, subtle text.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-static-assets-to-the-frontend-for-the-cinematic-background-and-the-heart-animation-store-generated-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-do-not-fetch-via-backend",
+      "title": "Add required static assets to the frontend for the cinematic background and the heart animation. Store generated images under frontend/public/assets/generated and reference them directly from the frontend (do not fetch via backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-change-the-current-single-page-scroll-based-section-experience-into-a-sequential-separate-screen-one-after-another-flow-where-only-one-screen-is-shown-at-a-time-with-clear-next-continue-navigation-between-screens-and-smooth-animated-transitions",
+      "title": "Change the current single-page scroll-based section experience into a sequential, separate-screen (one-after-another) flow where only one screen is shown at a time, with clear Next/Continue navigation between screens and smooth animated transitions.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-keep-a-cinematic-full-screen-background-video-across-the-sequential-flow-ensuring-it-continues-to-cover-the-viewport-with-a-readable-overlay-on-every-screen",
+      "title": "Keep a cinematic full-screen background video across the sequential flow, ensuring it continues to cover the viewport with a readable overlay on every screen.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-romantic-ending-interaction-when-she-clicks-the-ending-choice-the-final-prompt-answer-start-playing-a-romantic-music-track-user-initiated-to-satisfy-autoplay-restrictions-and-provide-minimal-on-screen-music-controls-play-pause-and-mute-unmute",
+      "title": "Add a romantic ending interaction: when she clicks the ending choice (the final prompt/answer), start playing a romantic music track (user-initiated to satisfy autoplay restrictions) and provide minimal on-screen music controls (play/pause and mute/unmute).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-upgrade-the-ending-heart-effect-so-that-after-the-ending-click-a-full-screen-heart-animation-fills-the-screen-increased-density-coverage-compared-to-the-current-burst-and-persists-long-enough-to-feel-like-a-finale-before-settling",
+      "title": "Upgrade the ending heart effect so that after the ending click, a full-screen heart animation fills the screen (increased density/coverage compared to the current burst) and persists long enough to feel like a finale before settling.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-on-screen-attribution-for-the-background-video-using-the-exact-html-anchor-provided-by-the-user-a-rel-nofollow-href-http-videezy-com-free-b-roll-provided-by-videezy-a-render-it-as-small-unobtrusive-text-that-remains-readable-over-the-background-video-and-is-visible-throughout-the-valentine-proposal-flow-all-screens-including-the-secret-final-state-without-disrupting-existing-layouts-or-animations",
+      "title": "Add an on-screen attribution for the background video using the exact HTML anchor provided by the user: \"<a rel=\\\"nofollow\\\" href=\\\"http://videezy.com/\\\">Free B Roll provided by Videezy!</a>\". Render it as small, unobtrusive text that remains readable over the background video and is visible throughout the Valentine proposal flow (all screens, including the secret final state), without disrupting existing layouts or animations.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-backgroundvideo-component-so-the-background-video-or-its-poster-is-visibly-rendered-behind-all-screens-and-autoplay-restrictions-do-not-incorrectly-trigger-the-error-fallback",
+      "title": "Fix the BackgroundVideo component so the background video (or its poster) is visibly rendered behind all screens, and autoplay restrictions do not incorrectly trigger the error fallback.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-the-referenced-static-assets-for-the-background-video-exist-and-are-correctly-served-from-the-deployed-build-assets-generated-cinematic-background-mp4-and-assets-generated-cinematic-background-poster-jpg",
+      "title": "Verify that the referenced static assets for the background video exist and are correctly served from the deployed build: /assets/generated/cinematic-background.mp4 and /assets/generated/cinematic-background-poster.jpg.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-background-video-from-the-valentine-proposal-flow-and-replace-it-with-a-non-video-full-screen-background-that-works-consistently-across-all-screens-story-screens-question-screen-and-secret-final-state-the-background-must-remain-readable-with-an-overlay-similar-to-the-current-design-dark-overlay-normally-warmer-overlay-in-the-final-state",
+      "title": "Remove the background video from the Valentine proposal flow and replace it with a non-video full-screen background that works consistently across all screens (story screens, question screen, and secret final state). The background must remain readable with an overlay similar to the current design (dark overlay normally, warmer overlay in the final state).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-on-screen-videezy-attribution-link-from-the-ui-since-the-background-video-is-being-removed",
+      "title": "Remove the on-screen Videezy attribution link from the UI since the background video is being removed.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-cool-animated-transitions-between-sequential-screens-in-the-valentine-proposal-flow-next-back-navigation-and-the-transition-into-the-secret-final-state-transitions-should-feel-cinematic-e-g-crossfade-slight-slide-scale-blur-and-must-respect-prefers-reduced-motion",
+      "title": "Add \"cool\" animated transitions between sequential screens in the Valentine proposal flow (Next/Back navigation and the transition into the secret final state). Transitions should feel cinematic (e.g., crossfade + slight slide/scale/blur) and must respect prefers-reduced-motion.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-revise-the-overall-visual-design-colors-overlays-typography-spacing-so-the-valentine-flow-clearly-feels-like-a-direct-intimate-first-person-proposal-experience-warm-romantic-minimal-not-cheesy-while-keeping-the-existing-multi-screen-flow-animations-hearts-finale-and-music-interaction-intact",
+      "title": "Revise the overall visual design (colors, overlays, typography, spacing) so the Valentine flow clearly feels like a direct, intimate first-person proposal experience (warm, romantic, minimal, not cheesy), while keeping the existing multi-screen flow, animations, hearts finale, and music interaction intact.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-full-screen-background-styling-used-across-the-flow-currently-implemented-in-backgroundvideo-to-lean-warmer-and-more-romantic-e-g-rose-amber-tones-subtle-vignette-film-softness-and-ensure-text-readability-remains-strong-in-both-normal-overlay-mode-and-warm-final-state-overlay-mode",
+      "title": "Update the full-screen background styling used across the flow (currently implemented in BackgroundVideo) to lean warmer and more romantic (e.g., rose/amber tones, subtle vignette/film softness), and ensure text readability remains strong in both normal overlay mode and warm final-state overlay mode.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refine-ui-components-styling-for-a-more-proposal-like-feel-a-make-the-continue-navigation-and-screen-indicator-dots-feel-more-premium-subtle-and-b-polish-the-question-screen-buttons-yes-always-and-final-cta-accept-my-heart-to-look-more-elegant-gentle-glow-balanced-shadows-calmer-hover-states-without-changing-their-labels-or-behaviors",
+      "title": "Refine UI components styling for a more proposal-like feel: (a) make the “Continue” navigation and screen indicator dots feel more premium/subtle, and (b) polish the question screen buttons (“Yes 💗”, “Always 💍”) and final CTA (“Accept My Heart”) to look more elegant (gentle glow, balanced shadows, calmer hover states) without changing their labels or behaviors.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a single-page cinematic Valentine proposal site for Muskan with romantic minimal late-night confession tone and smooth pacing.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add elegant modern typography with line-by-line fade/typewriter text animation, soft pauses, and smooth scrolling between sections.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Build 6-section page structure with specified confession copy and a warmer full-screen transition to a secret final section after button click.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add interactive 'Yes' and 'Always' rounded buttons that trigger gentle floating heart animation and transition to final section.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Change experience from one-page sections to sequential separate pages/screens shown one after another (multi-page flow).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add romantic music at the ending that plays after user click (to satisfy autoplay restrictions) and supports simple controls (play/pause/mute) if needed.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Upgrade the ending interaction so that on click it triggers a full-screen hearts animation/emission effect.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Ensure the Valentine proposal experience (ValentinePage) is the default UI shown immediately when the app loads, without requiring navigation or authentication.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Remove the full-screen background video and replace it with a non-video background approach (e.g., gradient/image) suitable for all screens.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add cool animated transitions while pages/screens are changing in the sequential flow (e.g., fade/slide/zoom with cinematic pacing).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Revise the website’s design and on-screen writing/tone so it clearly feels like the user is directly proposing (first-person proposal vibe), not generic romantic text.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "One-page cinematic Valentine proposal site for Muskan (muted looping video + paced confession + interactive reveal)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

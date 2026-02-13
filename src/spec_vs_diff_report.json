@@ -1,0 +1,46 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T22:38:31.628Z",
+  "summary": "The diff largely implements a warmer, more cinematic proposal-style visual theme via new wrapper components (ProposalSurface/ProposalNav/ProposalButton), global typography/palette updates, and a revamped BackgroundVideo overlay system with reduced-motion support. However, it also appears to change/add proposal copy text (non-goal/constraint violation), and the truncated diff prevents verifying that the question buttons (“Yes 💗”, “Always 💍”) remain exactly unchanged in label/behavior.",
+  "missing_requirements": [
+    {
+      "id": "REQ-21",
+      "requirement": "Polish the question screen buttons (“Yes 💗”, “Always 💍”) to look more elegant without changing their labels or behaviors.",
+      "reason": "StorySections.tsx is truncated right where the question screen button markup would appear, so the diff summary does not provide evidence that both labels remain exactly “Yes 💗” and “Always 💍” and that behaviors are unchanged.",
+      "evidence": [
+        "frontend/src/components/StorySections.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Modified/added proposal narrative copy in story screens (text lines differ from existing).",
+      "reason": "BuildRequest explicitly states not to change existing proposal copy/lines; diff shows new/altered first-person lines in StorySections.",
+      "evidence": [
+        "frontend/src/components/StorySections.tsx"
+      ]
+    },
+    {
+      "description": "Modified/added SecretFinalState copy, including new lines and a new signature/footer text.",
+      "reason": "BuildRequest non-goal forbids changing the existing proposal copy/lines; diff adds/changes multiple lines (e.g., new confession lines, “I'd love to build something real with you. ❤️”, and a new signature).",
+      "evidence": [
+        "frontend/src/components/SecretFinalState.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/BackgroundVideo.tsx",
+    "frontend/src/components/ProposalButtons.tsx",
+    "frontend/src/components/ProposalNav.tsx",
+    "frontend/src/components/ProposalSurface.tsx",
+    "frontend/src/components/SecretFinalState.tsx",
+    "frontend/src/components/StorySections.tsx",
+    "frontend/src/components/ValentinePage.tsx",
+    "frontend/src/index.css",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

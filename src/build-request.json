@@ -1,0 +1,75 @@
+{
+  "kind": "build_request",
+  "title": "Refine Valentine proposal website design to feel more like a personal proposal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "text": "Revise the overall visual design (colors, overlays, typography, spacing) so the Valentine flow clearly feels like a direct, intimate first-person proposal experience (warm, romantic, minimal, not cheesy), while keeping the existing multi-screen flow, animations, hearts finale, and music interaction intact.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i mean about the design of website you did"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens (story screens, question screen, secret final state) share a consistent, cohesive proposal-style visual theme.",
+        "Design changes are purely visual/UX (no backend required) and do not break existing interactions (Next/Back, answer buttons, transition into final state, hearts finale, music controls).",
+        "Theme reads as warm/romantic/minimal and avoids harsh/neon/overly playful styling."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Update the full-screen background styling used across the flow (currently implemented in BackgroundVideo) to lean warmer and more romantic (e.g., rose/amber tones, subtle vignette/film softness), and ensure text readability remains strong in both normal overlay mode and warm final-state overlay mode.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i mean about the design of website you did"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Background and overlays remain full-screen, stable, and visually consistent across all screens.",
+        "Normal mode uses a darker readable overlay; final state uses a noticeably warmer overlay while keeping text readable.",
+        "The screen-3 “zoom” emphasis remains present (or is replaced by an equally subtle, cinematic emphasis) and respects prefers-reduced-motion behavior."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Refine UI components styling for a more proposal-like feel: (a) make the “Continue” navigation and screen indicator dots feel more premium/subtle, and (b) polish the question screen buttons (“Yes 💗”, “Always 💍”) and final CTA (“Accept My Heart”) to look more elegant (gentle glow, balanced shadows, calmer hover states) without changing their labels or behaviors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i mean about the design of website you did"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Button labels remain exactly the same and button click behaviors remain unchanged (heart burst, transition to final state, ending click triggers music + heart finale).",
+        "Navigation controls remain usable on mobile and desktop, and stay readable on the background.",
+        "Visual polish does not introduce layout shifts that disrupt paced text reveals or screen transitions."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under frontend/src/components/ui and the immutable hook paths must not be edited directly; compose/wrap them instead if changes are needed.",
+    "Keep the project as a single-actor Motoko backend; no new backend services or external databases.",
+    "Use English for any user-facing text added or modified as part of this change."
+  ],
+  "nonGoals": [
+    "Do not add new screens, change the sequential flow structure, or introduce routing/navigation pages.",
+    "Do not implement new authentication methods or third-party integrations.",
+    "Do not change the existing proposal copy/lines unless the user later provides replacement text."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

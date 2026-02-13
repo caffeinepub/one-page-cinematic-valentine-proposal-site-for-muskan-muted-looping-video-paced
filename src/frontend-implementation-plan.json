@@ -1,0 +1,105 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Proposal-style visual refresh for the Valentine flow (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "summary": "Unify the entire Valentine flow under a warm, intimate, minimal proposal-style theme (typography, spacing, and overall UI tone) without changing the existing multi-screen flow or interactions.",
+      "acceptanceCriteria": [
+        "All screens (story screens, question screen, secret final state) share a consistent, cohesive proposal-style visual theme.",
+        "Design changes are purely visual/UX (no backend required) and do not break existing interactions (Next/Back, answer buttons, transition into final state, hearts finale, music controls).",
+        "Theme reads as warm/romantic/minimal and avoids harsh/neon/overly playful styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Refine global typography and theme utilities to support a cohesive proposal-style look: adjust global text rendering defaults (e.g., smoother/softer), add a small set of reusable utilities for premium/glass surfaces and subtle glows, and ensure existing romantic palette remains warm/minimal without introducing new user-facing copy."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens for proposal-style visuals (e.g., refined shadows, subtle glow presets, and any needed utility extensions) to keep styling consistent and reusable across story, question, and final state screens."
+        },
+        {
+          "path": "frontend/src/components/ProposalSurface.tsx",
+          "operation": "create",
+          "description": "Create a small wrapper component for consistent, minimal 'proposal-style' surface treatment (e.g., subtle glass overlay, balanced padding, controlled max-width) to reuse across multiple screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/StorySections.tsx",
+          "operation": "modify",
+          "description": "Apply the unified proposal-style layout/typography refinements (spacing, max-width, calmer text glow usage) by composing with the new ProposalSurface wrapper where appropriate, without changing the sequential flow, paced reveal timings, labels, or click behaviors."
+        },
+        {
+          "path": "frontend/src/components/SecretFinalState.tsx",
+          "operation": "modify",
+          "description": "Apply the same proposal-style layout/typography refinements as story screens (consistent spacing, premium minimal glow, calmer emphasis) by composing with the new ProposalSurface wrapper, without altering any text content, reveal pacing, or ending button behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Make the full-screen background feel warmer and more cinematic (rose/amber, vignette/softness) while maintaining strong text readability in normal and warm final-state overlays, and preserving the screen-3 emphasis with reduced-motion support.",
+      "acceptanceCriteria": [
+        "Background and overlays remain full-screen, stable, and visually consistent across all screens.",
+        "Normal mode uses a darker readable overlay; final state uses a noticeably warmer overlay while keeping text readable.",
+        "The screen-3 “zoom” emphasis remains present (or is replaced by an equally subtle, cinematic emphasis) and respects prefers-reduced-motion behavior."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BackgroundVideo.tsx",
+          "operation": "modify",
+          "description": "Update the layered full-screen background styling to be warmer and more romantic (rose/amber tonal gradient) and add subtle cinematic treatments (e.g., vignette/film softness layers) while keeping overlays stable and text-readable in both normal and warm final-state modes. Add reduced-motion handling so the screen-3 emphasis does not animate when prefers-reduced-motion is enabled."
+        },
+        {
+          "path": "frontend/src/components/ValentinePage.tsx",
+          "operation": "modify",
+          "description": "Ensure the 'screen-3 emphasis' signal passed to BackgroundVideo correctly corresponds to the intended story screen (screen 3 in the existing flow) and remains a subtle, cinematic emphasis; keep all existing state transitions, finale triggers, and music interaction intact."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust any global utility classes needed to support the updated background readability (e.g., consistent overlay text contrast helpers) without changing existing user-facing copy."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Polish navigation controls (Continue + dots) and proposal buttons (Yes 💗 / Always 💍 / Accept My Heart) to feel more premium and elegant (gentle glow, balanced shadows, calmer hovers) without changing labels or behaviors.",
+      "acceptanceCriteria": [
+        "Button labels remain exactly the same and button click behaviors remain unchanged (heart burst, transition to final state, ending click triggers music + heart finale).",
+        "Navigation controls remain usable on mobile and desktop, and stay readable on the background.",
+        "Visual polish does not introduce layout shifts that disrupt paced text reveals or screen transitions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProposalButtons.tsx",
+          "operation": "create",
+          "description": "Create proposal-styled button wrappers that compose the existing shadcn-ui Button component (capability: consistent button structure/variants) while applying premium proposal-like classes (gentle glow, balanced shadow, calmer hover/focus) without changing labels/behaviors. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProposalNav.tsx",
+          "operation": "create",
+          "description": "Create a small composed navigation UI (Continue, Back icon button) and subtle screen indicator dots styling helper to centralize premium/subtle control styling while keeping the existing callbacks and timing behavior unchanged. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/StorySections.tsx",
+          "operation": "modify",
+          "description": "Replace direct styling on Continue/Back buttons, indicator dots, and the two question buttons by using the new ProposalNav and ProposalButtons wrappers (composed over shadcn-ui Button). Keep labels exactly the same ('Continue', 'Yes 💗', 'Always 💍'), preserve current delays/animations, and keep onClick behavior unchanged (including the heart burst and transition). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SecretFinalState.tsx",
+          "operation": "modify",
+          "description": "Update the final CTA button to use the new proposal-styled wrapper (composed over shadcn-ui Button) to achieve a more elegant, calmer hover/glow/shadow while keeping the label exactly 'Accept My Heart' and preserving the existing onEndingClick behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust small utility classes as needed to support the premium button/nav styling (e.g., subtle glows/shadows that do not cause layout shift), ensuring mobile/desktop readability on top of the updated background."
+        }
+      ]
+    }
+  ]
+}

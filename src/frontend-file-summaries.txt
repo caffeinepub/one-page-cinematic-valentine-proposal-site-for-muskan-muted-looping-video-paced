@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Root application component that renders the ValentinePage component.",
+  "frontend/src/index.css": "Global styles with enhanced warm romantic OKLCH palette, custom serif/display fonts (Cormorant Garamond + Playfair Display), refined text glow utilities (subtle, warm variants), glass surface effects, premium shadows, and glow ring utilities for proposal-style design.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Playfair Display font, enhanced border radius scale (xl, 2xl, 3xl), premium shadow utilities, glow shadow variants, and gentleGlow animation keyframe for elegant button effects.",
+  "frontend/src/components/ValentinePage.tsx": "Main page container managing sequential screen navigation (0-5), coordinating background effects (screen-3 zoom emphasis, warm final overlay), music controls, full-screen heart finale, and cinematic screen transitions with direction tracking.",
+  "frontend/src/components/BackgroundVideo.tsx": "Full-screen gradient background with warmer rose/amber tones, cinematic zoom on screen 3 (with reduced-motion support), subtle vignette, film grain texture, and dynamic warm overlay transition for final state.",
+  "frontend/src/components/StorySections.tsx": "Story screen renderer using ProposalSurface, ProposalButton, and ProposalNav components to present sequential narrative with refined typography (Playfair Display + Cormorant), glass surfaces on screens 1 & 3, and elegant question buttons.",
+  "frontend/src/components/Section.tsx": "Simple section wrapper component that provides data attributes for intersection observation and flexible layout.",
+  "frontend/src/components/PacedReveal.tsx": "Reusable component for line-by-line text reveals with configurable pauses, fade-in animations, and full reduced-motion support.",
+  "frontend/src/components/SecretFinalState.tsx": "Final confession screen wrapped in ProposalSurface with refined typography, warm text glow, and premium gradient button with gentle pulsing glow animation for the \"Accept My Heart\" CTA.",
+  "frontend/src/components/HeartBurst.tsx": "Lightweight floating heart particle animation (20 hearts) with randomized trajectories and reduced-motion support, used for the question button interaction.",
+  "frontend/src/hooks/usePrefersReducedMotion.ts": "React hook that detects user's prefers-reduced-motion preference and updates on changes for accessibility.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file for template consistency (no backend queries needed for this static site).",
+  "frontend/src/components/EndingMusicControls.tsx": "Unobtrusive music player component with play/pause and mute/unmute controls that appears after the ending click, handles audio loading errors gracefully, and auto-plays romantic music on trigger.",
+  "frontend/src/components/FullScreenHeartFinale.tsx": "Full-screen non-interactive heart particle animation with 120 hearts across 4 waves, wide viewport coverage, reduced-motion support, and sustained multi-wave emission for the ending celebration.",
+  "frontend/src/components/ScreenTransition.tsx": "Reusable cinematic transition wrapper that animates screen changes with crossfade, slide, scale, and blur effects; automatically switches to simple fade when prefers-reduced-motion is enabled.",
+  "frontend/src/components/ProposalSurface.tsx": "Reusable glass-surface wrapper component providing consistent minimal proposal-style treatment with subtle backdrop blur, premium shadow, and rounded corners for content sections.",
+  "frontend/src/components/ProposalButtons.tsx": "Proposal-styled button component wrapping shadcn-ui Button with premium glow rings, gentle shadows, and smooth hover scale effects; supports primary (rose) and accent (amber) variants with proper TypeScript typing using Omit to avoid variant prop conflicts.",
+  "frontend/src/components/ProposalNav.tsx": "Centralized navigation component rendering Continue/Back buttons with glass surface styling, screen indicator dots with glow effects, and coordinated fade-in timing for elegant control presentation."
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-revise-the-overall-visual-design-colors-overlays-typography-spacing-so-the-valentine-flow-clearly-feels-like-a-direct-intimate-first-person-proposal-experience-warm-romantic-minimal-not-cheesy-while-keeping-the-existing-multi-screen-flow-animations-hearts-finale-and-music-interaction-intact",
+      "featureTitle": "Revise the overall visual design (colors, overlays, typography, spacing) so the Valentine flow clearly feels like a direct, intimate first-person proposal experience (warm, romantic, minimal, not cheesy), while keeping the existing multi-screen flow, animations, hearts finale, and music interaction intact.",
+      "files": [
+        "frontend/src/components/ProposalSurface.tsx",
+        "frontend/src/components/SecretFinalState.tsx",
+        "frontend/src/components/StorySections.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-full-screen-background-styling-used-across-the-flow-currently-implemented-in-backgroundvideo-to-lean-warmer-and-more-romantic-e-g-rose-amber-tones-subtle-vignette-film-softness-and-ensure-text-readability-remains-strong-in-both-normal-overlay-mode-and-warm-final-state-overlay-mode",
+      "featureTitle": "Update the full-screen background styling used across the flow (currently implemented in BackgroundVideo) to lean warmer and more romantic (e.g., rose/amber tones, subtle vignette/film softness), and ensure text readability remains strong in both normal overlay mode and warm final-state overlay mode.",
+      "files": [
+        "frontend/src/components/BackgroundVideo.tsx",
+        "frontend/src/components/ValentinePage.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-refine-ui-components-styling-for-a-more-proposal-like-feel-a-make-the-continue-navigation-and-screen-indicator-dots-feel-more-premium-subtle-and-b-polish-the-question-screen-buttons-yes-always-and-final-cta-accept-my-heart-to-look-more-elegant-gentle-glow-balanced-shadows-calmer-hover-states-without-changing-their-labels-or-behaviors",
+      "featureTitle": "Refine UI components styling for a more proposal-like feel: (a) make the “Continue” navigation and screen indicator dots feel more premium/subtle, and (b) polish the question screen buttons (“Yes 💗”, “Always 💍”) and final CTA (“Accept My Heart”) to look more elegant (gentle glow, balanced shadows, calmer hover states) without changing their labels or behaviors.",
+      "files": [
+        "frontend/src/components/ProposalButtons.tsx",
+        "frontend/src/components/ProposalNav.tsx",
+        "frontend/src/components/SecretFinalState.tsx",
+        "frontend/src/components/StorySections.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
